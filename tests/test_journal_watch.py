@@ -190,15 +190,15 @@ class SourcesTests(unittest.TestCase):
                           ("ihor-aluma-digest.timer", "таймер не активний")])
 
     def test_digest_gap_on_winter_time_night(self):
-        """Ніч переходу на зимовий час: 20:00 EEST → 09:00 EET = 14 год. Це не тривога, 14:45 — тривога."""
+        """Ніч переходу на зимовий час: 20:00 EEST → 11:00 EET = 16 год. Це не тривога, 16:45 — тривога."""
         def found_after(gap):
             last = (NOW - gap).strftime("%a %Y-%m-%d %H:%M:%S UTC")
             out = "Id=ihor-aluma-digest.timer\nActiveState=active\nLastTriggerUSec=%s\n" % last
             with mock.patch.object(jw, "run", return_value=out):
                 return [(f["src"], f["kind"]) for f in jw.stale_timers(NOW)]
-        self.assertEqual(found_after(timedelta(hours=14, minutes=5)), [])
-        self.assertEqual(found_after(timedelta(hours=14, minutes=45)),
-                         [("ihor-aluma-digest.timer", "таймер мовчить 14 год")])
+        self.assertEqual(found_after(timedelta(hours=16, minutes=5)), [])
+        self.assertEqual(found_after(timedelta(hours=16, minutes=45)),
+                         [("ihor-aluma-digest.timer", "таймер мовчить 16 год")])
 
     def test_ci_missing_gh_is_silent(self):
         status = {}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Дайджест воронки власнику в Telegram — двічі на день (ihor-aluma-digest.timer, 09:00 і 20:00 Asia/Jerusalem).
+"""Дайджест воронки власнику в Telegram — двічі на день (ihor-aluma-digest.timer, 11:00 і 20:00 Europe/Kyiv).
 
 ЧОМУ ЦЕ ІСНУЄ. Воронку видно лише в /admin/funnel або командою tools/funnel_report.py на сервері,
 а власник дивиться результат реклами з телефона. Тут — ті самі цифри (api/funnel.py, ті самі

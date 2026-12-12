@@ -6,7 +6,7 @@
 #       deploy/systemd/user/ihor-aluma-digest.timer ~/.config/systemd/user/
 #   systemctl --user daemon-reload
 #   systemctl --user enable --now ihor-aluma-digest.timer
-# Перевірити, не чекаючи 09:00/20:00 (це СПРАВЖНЄ повідомлення власнику; текст без відправки —
+# Перевірити, не чекаючи 11:00/20:00 (це СПРАВЖНЄ повідомлення власнику — не з 23:00 до 11:00 за Києвом; текст без відправки —
 # scripts/funnel_digest.py --dry-run):
 #   systemctl --user start ihor-aluma-digest.service
 #   journalctl --user -u ihor-aluma-digest -n 3      # один JSON-рядок: digest_sent / digest_failed
