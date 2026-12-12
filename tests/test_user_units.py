@@ -140,9 +140,9 @@ class DigestUnitTests(unittest.TestCase):
         for key in ("User", "PrivateTmp", "ProtectSystem", "ProtectHome", "ReadWritePaths"):
             self.assertEqual(values(self.NAME, key), [], key)
 
-    def test_timer_09_and_20_jerusalem(self):
+    def test_timer_11_and_20_kyiv(self):
         self.assertEqual(one(self.TIMER, "Unit"), self.NAME)
-        self.assertEqual(one(self.TIMER, "OnCalendar"), "*-*-* 09,20:00:00 Asia/Jerusalem")
+        self.assertEqual(one(self.TIMER, "OnCalendar"), "*-*-* 11,20:00:00 Europe/Kyiv")
         self.assertEqual(one(self.TIMER, "Persistent"), "true")
         self.assertEqual(one(self.TIMER, "WantedBy"), "timers.target")
         # Не частіше: OnBootSec/OnUnitActiveSec слали б зайві повідомлення власнику.

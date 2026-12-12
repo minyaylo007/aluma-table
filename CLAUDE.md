@@ -6,7 +6,7 @@
 Prelaunch storefront that leads to one table, TAVOR (the other four pieces of `catalog/products.json` carry `"unlisted": true`: built, noindex, out of sitemap, direct URL only; «catalog» links = `{{SHOP_PATH}}`): Hebrew (RTL) at `/`, English at `/en/`, Russian at `/ru/`; lead form →
 owner on Telegram → leads worked in `/admin`. **Prod is this box:** gunicorn + SQLite behind Caddy, user units
 `ihor-aluma-{api.service,purge.timer,backup.timer,digest.timer,journal-watch.timer}` (leads never purged; copy :07 → `backups/`; funnel digest
-→ Telegram 09:00/20:00 Jerusalem, `scripts/funnel_digest.py`; every 10 min `scripts/journal_watch.py` → conductor, OWNER-RULES п.42) run from the clone `/opt/ihor/aluma-table` (env `~/.config/aluma/aluma.env`, 127.0.0.1:8005), static `/srv/aluma`, health `GET /api/fx/health`.
+→ Telegram 11:00/20:00 Europe/Kyiv, `scripts/funnel_digest.py`; every 10 min `scripts/journal_watch.py` → conductor, OWNER-RULES п.42) run from the clone `/opt/ihor/aluma-table` (env `~/.config/aluma/aluma.env`, 127.0.0.1:8005), static `/srv/aluma`, health `GET /api/fx/health`.
 
 ## 1. Small-change path (text, number, small API fix)
 1. Branch from `master`; edit `content.json` / `i18n/*.json` / `site/` / `api/`. No plan mode, no SDD, no subagents.

@@ -389,7 +389,7 @@ curl -s http://127.0.0.1:8005/api/fx/health           # {"ok": true, ...}
 |---|---|
 | скрипт | `scripts/funnel_digest.py` — stdlib + `requests`; цифри з `api/funnel.report()` (кроки `funnel.STEPS`, як `/admin/funnel`), база через `api/funnel_io.open_tables/load` (лише читання) |
 | текст | plain text без `parse_mode`, ≤ 1500 символів, рос.: «сьогодні» і «7 днів» кроками визиты → карточка → корзина → доставка → подтверждение → заявок, по товарах (заявки/картки), по джерелу (`utm_source`), де пішли сьогодні. Лише числа: ні імен, ні телефонів; рядки `x-test` не рахуються. Нуль візитів — однаково шле «Сегодня: визитов 0» (видно, що зведення живе) |
-| розклад | `OnCalendar=*-*-* 09,20:00:00 Asia/Jerusalem` — зона в самому розкладі, машина живе в Europe/Kyiv; `Persistent=true`, `Nice=10` |
+| розклад | `OnCalendar=*-*-* 11,20:00:00 Europe/Kyiv` — зона явно в самому розкладі; не раніше 11:00: з 23:00 до 11:00 за Києвом власникові в Telegram ніхто не пише (P-2026-12-13-01); `Persistent=true`, `Nice=10` |
 | оточення | `%h/.config/aluma/aluma.env`: `FX_DB_PATH`, `TELEGRAM_BOT_TOKEN`, `OWNER_TELEGRAM_CHAT_ID` (значення не друкуються) |
 | журнал | `journalctl --user -u ihor-aluma-digest -n 3` — один JSON-рядок: `digest_sent` з `chars` або `digest_failed` з `reason` (без тексту, даних і токена); бази нема — `no_db`, код 2 |
 
@@ -400,7 +400,7 @@ install -m 0644 deploy/systemd/user/ihor-aluma-digest.service \
     deploy/systemd/user/ihor-aluma-digest.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now ihor-aluma-digest.timer
-systemd-analyze calendar '*-*-* 09,20:00:00 Asia/Jerusalem'     # наступні 09:00 / 20:00 за Єрусалимом
+systemd-analyze calendar '*-*-* 11,20:00:00 Europe/Kyiv'     # наступні 11:00 / 20:00 за Києвом
 systemctl --user list-timers | grep ihor-aluma
 
 # текст без відправки — на екран (лише агрегати, але в чати цілком не пересилати)
@@ -420,7 +420,7 @@ OWNER-RULES п.42 (23.10): error чи warning у журналі свого пр�
 | Що | Де / як |
 |---|---|
 | скрипт | `scripts/journal_watch.py` — stdlib, один прогін; `--dry-run` друкує замість відправки й не рухає курсор/стан, `--since '7 days ago'` — перший прохід |
-| джерела | журнал `ihor-aluma-*` (крім себе) від курсора; упалі юніти; таймери backup > 2 год, purge > 26 год, digest > 13,5 год; `GET 127.0.0.1:8005/api/fx/health` (5 с); база read-only: `NotFound` одного шляху ≥ 3 за годину; `admin_login_failed` у журналі API ≥ 5 за годину; нічний `ci.yml` = failure (`gh` недоступний — пропуск) |
+| джерела | журнал `ihor-aluma-*` (крім себе) від курсора; упалі юніти; таймери backup > 2 год, purge > 26 год, digest > 16,5 год; `GET 127.0.0.1:8005/api/fx/health` (5 с); база read-only: `NotFound` одного шляху ≥ 3 за годину; `admin_login_failed` у журналі API ≥ 5 за годину; нічний `ci.yml` = failure (`gh` недоступний — пропуск) |
 | тривога | PRIORITY ≤ 4, `error/warning/traceback/exception/critical/failed`, gunicorn `[ERROR]/[WARNING]/[CRITICAL]`, JSON `event` = `*_failed`/`unhandled`/`wsgi_unhandled`/`settings_unavailable`/`purge_skipped`; шум (рестарти gunicorn при викаті, `Starting/Finished` systemd) — явний перелік `NOISE` у скрипті |
 | дедуп | `data/journal-watch-state.json` (`0600`, ключ — хеш відбитка, без тексту журналу): один відбиток — раз на годину, з накопиченою кількістю; курсор `data/journal-watch.cursor` |
 | журнал | `journalctl --user -u ihor-aluma-journal-watch -n 3` — JSON `journal_watch` з `findings`/`sent`/`entries` |

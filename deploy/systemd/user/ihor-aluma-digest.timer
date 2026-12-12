@@ -1,19 +1,20 @@
-# ALUMA — дайджест воронки о 09:00 і 20:00 за Єрусалимом. КОРИСТУВАЦЬКИЙ юніт.
+# ALUMA — дайджест воронки об 11:00 і 20:00 за Києвом. КОРИСТУВАЦЬКИЙ юніт.
 # Установка — див. коментар у ihor-aluma-digest.service.
 
 [Unit]
-Description=ALUMA — funnel digest at 09:00 and 20:00 Asia/Jerusalem (timer, user unit)
+Description=ALUMA — funnel digest at 11:00 and 20:00 Europe/Kyiv (timer, user unit)
 Documentation=file:///opt/ihor/aluma-table/deploy/README.md
 
 [Timer]
 Unit=ihor-aluma-digest.service
 
-# Зона в самому розкладі: машина живе в Europe/Kyiv, а власник і реклама — за Єрусалимом;
-# переходи на зимовий час у двох країнах не обовʼязково збігаються (systemd-analyze calendar).
-OnCalendar=*-*-* 09,20:00:00 Asia/Jerusalem
+# Не раніше 11:00: з 23:00 до 11:00 за Києвом власникові в Telegram не пише жоден бот
+# (доручення P-2026-12-13-01). Зона явно в самому розкладі, а не від годинника машини
+# (systemd-analyze calendar). Вікно «сьогодні» в тексті — як і було, календарний день Єрусалима.
+OnCalendar=*-*-* 11,20:00:00 Europe/Kyiv
 AccuracySec=1min
 
-# Сервер лежав о 09:00 — дайджест прийде після старту, а не пропаде.
+# Сервер лежав об 11:00 — дайджест прийде після старту, а не пропаде.
 Persistent=true
 
 [Install]
